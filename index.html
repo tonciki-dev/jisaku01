@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>自作曲職人</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+  <h1>自作曲職人</h1>
+  <div>
+    <button onclick="toggleHelp()">📖 ヘルプ</button>
+    <button onclick="printPage()">🖨 印刷</button>
+  </div>
+</header>
+
+<div class="container">
+  <aside>
+    <h3>構成</h3>
+    <button onclick="addSection('Intro')">イントロ</button>
+    <button onclick="addSection('A')">Aメロ</button>
+    <button onclick="addSection('B')">Bメロ</button>
+    <button onclick="addSection('Chorus')">サビ</button>
+    <button onclick="addSection('Bridge')">ブリッジ</button>
+    <button onclick="addSection('Outro')">アウトロ</button>
+  </aside>
+
+  <main>
+    <input id="title" placeholder="タイトル">
+    <textarea id="lyrics" placeholder="歌詞とコードを入力"></textarea>
+    <div id="output"></div>
+  </main>
+
+  <aside>
+    <h3>テーマ</h3>
+    <select onchange="changeTheme()" id="themeSelect">
+      <option value="">デフォルト</option>
+      <option value="blue">ブルー</option>
+      <option value="pink">ピンク</option>
+      <option value="mint">ミント</option>
+      <option value="yellow">イエロー</option>
+      <option value="purple">パープル</option>
+    </select>
+  </aside>
+</div>
+
+<div id="helpModal" class="modal hidden">
+  <div class="modal-content">
+    <h2>使い方</h2>
+    <p>作者主導型アプリ。</p>
+    <p>コード譜表示・印刷対応。</p>
+    <button onclick="printPage()">🖨 印刷</button>
+    <button onclick="toggleHelp()">閉じる</button>
+  </div>
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/chord.js"></script>
+<script src="js/print.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
